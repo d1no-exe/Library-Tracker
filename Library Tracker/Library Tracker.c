@@ -22,18 +22,16 @@ void printYears(int years[], int amount)
 }
 
 
-int addBook(int years[], int amount)
+void addBook(int years[], int *amount)
 {
-	if (amount < MAX_BOOKS)
+	if (*amount < MAX_BOOKS)
 	{
 		printf("Enter date for new book: ");
-		scanf("%d", &years[amount]);
-		amount++;
+		scanf("%d", &years[*amount]);
+		(*amount)++;
 	}
 	else
 		printf("Library is full.\n");
-
-	return amount;
 }
 
 
@@ -48,18 +46,16 @@ int getChoice(void)
 }
 
 
-int handleChoice(int userInput, int years[], int amount)
+void handleChoice(int userInput, int years[], int *amount)
 {
 	if (userInput == 0)
 		printf("Goodbye.\n");
 	else if (userInput == 1)
-		amount = addBook(years, amount);
+		addBook(years, amount);
 	else if (userInput == 2)
-		printYears(years, amount);
+		printYears(years, *amount);
 	else
 		printf("Invalid choice.\n\n");
-
-	return amount;
 }
 
 
@@ -75,7 +71,7 @@ int main()
 
 		userInput = getChoice();
 
-		bookCount = handleChoice(userInput, years, bookCount);
+		handleChoice(userInput, years, &bookCount);
 
 		printf("\n");
 	} while (userInput != 0);
